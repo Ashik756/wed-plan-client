@@ -2,10 +2,7 @@ import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
-import { MongoClient } from "mongodb";
-
-const client = new MongoClient(process.env.MONGODB_URI);
-const db = client.db("wedplan");
+import { client, db } from "@/lib/mongodb";
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
@@ -25,6 +22,14 @@ export const auth = betterAuth({
       role: { type: "string", defaultValue: "customer" },
       isBlocked: { type: "boolean", defaultValue: false, input: false },
       businessName: { type: "string", required: false },
+      location: { type: "string", required: false },
+      bio: { type: "string", required: false },
+      phone: { type: "string", required: false },
+      partnerName: { type: "string", required: false },
+      weddingDate: { type: "string", required: false },
+      weddingLocation: { type: "string", required: false },
+      notifyEmail: { type: "boolean", defaultValue: true, required: false },
+      notifyReminders: { type: "boolean", defaultValue: true, required: false },
       subscriptionPlan: { type: "string", defaultValue: "free", input: false },
       subscriptionExpiresAt: { type: "date", required: false, input: false },
     },
@@ -33,17 +38,25 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        // public sign up থেকে কেউ admin হতে পারবে না
         before: async (user) => {
           const role = user.role === "vendor" ? "vendor" : "customer";
-          return { data: { ...user, role } };
+          return {
+            data: {
+              ...user,
+              role,
+              isBlocked: false,
+              subscriptionPlan: "free",
+            },
+          };
         },
       },
       update: {
-        // profile update করে role বদলানো যাবে না
         before: async (data) => {
           if (data.role !== undefined) {
             throw new APIError("FORBIDDEN", { message: "Role cannot be changed" });
+          }
+          if (data.subscriptionPlan !== undefined || data.isBlocked !== undefined) {
+            throw new APIError("FORBIDDEN", { message: "Account status cannot be changed here" });
           }
         },
       },
