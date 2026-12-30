@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, Mail, Phone, Save, Upload } from "lucide-react";
+import { LuLoaderCircle, LuMail, LuPhone, LuSave, LuUpload } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch, uploadImage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
@@ -177,9 +177,9 @@ export default function ProfileSettings({ role }) {
               onClick={() => fileRef.current?.click()}
             >
               {uploading ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <LuLoaderCircle className="size-3.5 animate-spin" />
               ) : (
-                <Upload className="size-3.5" />
+                <LuUpload className="size-3.5" />
               )}
               {uploading ? "Uploading..." : "Change Photo"}
             </Button>
@@ -219,7 +219,7 @@ export default function ProfileSettings({ role }) {
               <div className="space-y-1.5">
                 <Label htmlFor="profile-email">Email Address</Label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <LuMail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="profile-email"
                     value={email}
@@ -231,7 +231,7 @@ export default function ProfileSettings({ role }) {
               <div className="space-y-1.5">
                 <Label htmlFor="profile-phone">Phone Number</Label>
                 <div className="relative">
-                  <Phone className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <LuPhone className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="profile-phone"
                     value={form.phone}
@@ -361,11 +361,11 @@ export default function ProfileSettings({ role }) {
             <Button type="submit" disabled={saving || uploading} className="h-10 px-5">
               {saving ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" /> Saving...
+                  <LuLoaderCircle className="size-4 animate-spin" /> Saving...
                 </>
               ) : (
                 <>
-                  <Save className="size-4" /> Save Changes
+                  <LuSave className="size-4" /> Save Changes
                 </>
               )}
             </Button>

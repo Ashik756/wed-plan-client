@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Circle, Eye, EyeOff, Heart, Loader2, Lock, Mail, Store, Upload, User } from "lucide-react";
+import { LuCheck, LuCircle, LuEye, LuEyeOff, LuHeart, LuLoaderCircle, LuLock, LuMail, LuStore, LuUpload, LuUser } from "react-icons/lu"
+import { FcGoogle } from "react-icons/fc";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch, uploadImage } from "@/lib/api";
@@ -13,21 +14,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import UserAvatar from "@/components/shared/UserAvatar";
 
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
-      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-      <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2a7 7 0 0 1-6.6-4.8H1.4v3.1A12 12 0 0 0 12 24z" />
-      <path fill="#FBBC05" d="M5.4 14.5a7.2 7.2 0 0 1 0-4.6V6.8H1.4a12 12 0 0 0 0 10.8l4-3.1z" />
-      <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.7 1.8l3.5-3.5A11.7 11.7 0 0 0 12 0 12 12 0 0 0 1.4 6.8l4 3.1A7 7 0 0 1 12 4.8z" />
-    </svg>
-  );
-}
-
 function RequirementItem({ met, children }) {
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs ${met ? "text-[#2c6a4a]" : "text-muted-foreground"}`}>
-      {met ? <Check className="size-3.5" /> : <Circle className="size-3" />}
+      {met ? <LuCheck className="size-3.5" /> : <LuCircle className="size-3" />}
       {children}
     </span>
   );
@@ -162,6 +152,7 @@ export default function AuthForm({ mode }) {
       const result = await authClient.signIn.social({
         provider: "google",
         callbackURL: safeNext || "/dashboard",
+        additionalData: isSignUp ? { role } : undefined,
       });
       if (result?.error) {
         toast.error(result.error.message || "Google authentication failed");
@@ -193,7 +184,7 @@ export default function AuthForm({ mode }) {
         onClick={handleGoogle}
         disabled={loading || googleLoading}
       >
-        {googleLoading ? <Loader2 className="size-4 animate-spin" /> : <GoogleIcon />}
+        {googleLoading ? <LuLoaderCircle className="size-4 animate-spin" /> : <FcGoogle className="size-4" aria-hidden="true" />}
         {isSignUp ? "Sign up with Google" : "Continue with Google"}
       </Button>
 
@@ -219,7 +210,7 @@ export default function AuthForm({ mode }) {
                       : "border-input hover:bg-muted/50"
                   }`}
                 >
-                  <Heart className="mt-0.5 size-4 text-primary" />
+                  <LuHeart className="mt-0.5 size-4 text-primary" />
                   <span>
                     <span className="block text-sm font-semibold">Customer</span>
                     <span className="text-xs text-muted-foreground">Planning a wedding</span>
@@ -235,7 +226,7 @@ export default function AuthForm({ mode }) {
                       : "border-input hover:bg-muted/50"
                   }`}
                 >
-                  <Store className="mt-0.5 size-4 text-primary" />
+                  <LuStore className="mt-0.5 size-4 text-primary" />
                   <span>
                     <span className="block text-sm font-semibold">Vendor</span>
                     <span className="text-xs text-muted-foreground">Offering services</span>
@@ -265,7 +256,7 @@ export default function AuthForm({ mode }) {
                 size="sm"
                 onClick={() => fileInputRef.current?.click()}
               >
-                <Upload className="size-3.5" /> {photo ? "Change" : "Upload"}
+                <LuUpload className="size-3.5" /> {photo ? "Change" : "Upload"}
               </Button>
             </div>
 
@@ -273,7 +264,7 @@ export default function AuthForm({ mode }) {
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
                 <div className="relative">
-                  <User className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <LuUser className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="name"
                     value={name}
@@ -289,7 +280,7 @@ export default function AuthForm({ mode }) {
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <LuMail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="email"
                     type="email"
@@ -310,7 +301,7 @@ export default function AuthForm({ mode }) {
           <div className="space-y-2">
             <Label htmlFor="email">Email Address</Label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <LuMail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
@@ -328,7 +319,7 @@ export default function AuthForm({ mode }) {
         <div className="space-y-2">
           <Label htmlFor="password">Password</Label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <LuLock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="password"
               type={showPassword ? "text" : "password"}
@@ -346,7 +337,7 @@ export default function AuthForm({ mode }) {
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
-              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              {showPassword ? <LuEyeOff className="size-4" /> : <LuEye className="size-4" />}
             </button>
           </div>
           {isSignUp && (
@@ -395,7 +386,7 @@ export default function AuthForm({ mode }) {
           className="h-10 w-full"
           disabled={loading || googleLoading}
         >
-          {loading ? <Loader2 className="mr-2 size-4 animate-spin" /> : null}
+          {loading ? <LuLoaderCircle className="mr-2 size-4 animate-spin" /> : null}
           {isSignUp ? "Create Account" : "Sign In"}
         </Button>
       </form>

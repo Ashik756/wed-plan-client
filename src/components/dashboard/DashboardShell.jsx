@@ -3,22 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  Calendar,
-  CalendarDays,
-  CreditCard,
-  ExternalLink,
-  FileText,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Plus,
-  Settings,
-  Store,
-  User,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { LuCalendar, LuCalendarDays, LuCreditCard, LuExternalLink, LuFileText, LuLayoutDashboard, LuLogOut, LuMenu, LuPlus, LuSettings, LuStore, LuUser, LuUsers, LuWallet } from "react-icons/lu"
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import {
@@ -44,30 +29,30 @@ const NAV = {
   customer: {
     portal: "Customer Portal",
     items: [
-      { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard, exact: true },
-      { href: "/dashboard/customer/bookings", label: "My Bookings", icon: CalendarDays },
-      { href: "/dashboard/customer/profile", label: "Profile Settings", icon: Settings },
+      { href: "/dashboard/customer", label: "Overview", icon: LuLayoutDashboard, exact: true },
+      { href: "/dashboard/customer/bookings", label: "My Bookings", icon: LuCalendarDays },
+      { href: "/dashboard/customer/profile", label: "Profile Settings", icon: LuSettings },
     ],
   },
   vendor: {
     portal: "Vendor Portal",
     items: [
-      { href: "/dashboard/vendor", label: "Overview", icon: LayoutDashboard, exact: true },
-      { href: "/dashboard/vendor/services", label: "My Services", icon: Store, exact: true },
-      { href: "/dashboard/vendor/services/new", label: "Add New Service", icon: Plus },
-      { href: "/dashboard/vendor/bookings", label: "Booking Requests", icon: CalendarDays },
-      { href: "/dashboard/vendor/subscription", label: "Subscription Plans", icon: CreditCard },
-      { href: "/dashboard/vendor/profile", label: "Profile Settings", icon: Settings },
+      { href: "/dashboard/vendor", label: "Overview", icon: LuLayoutDashboard, exact: true },
+      { href: "/dashboard/vendor/services", label: "My Services", icon: LuStore, exact: true },
+      { href: "/dashboard/vendor/services/new", label: "Add New Service", icon: LuPlus },
+      { href: "/dashboard/vendor/bookings", label: "Booking Requests", icon: LuCalendarDays },
+      { href: "/dashboard/vendor/subscription", label: "Subscription Plans", icon: LuCreditCard },
+      { href: "/dashboard/vendor/profile", label: "Profile Settings", icon: LuSettings },
     ],
   },
   admin: {
     portal: "Admin Portal",
     items: [
-      { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard, exact: true },
-      { href: "/dashboard/admin/users", label: "Manage Users", icon: Users },
-      { href: "/dashboard/admin/services", label: "Manage Services", icon: FileText },
-      { href: "/dashboard/admin/transactions", label: "Transactions", icon: Wallet },
-      { href: "/dashboard/admin/profile", label: "Profile Settings", icon: Settings },
+      { href: "/dashboard/admin", label: "Overview", icon: LuLayoutDashboard, exact: true },
+      { href: "/dashboard/admin/users", label: "Manage Users", icon: LuUsers },
+      { href: "/dashboard/admin/services", label: "Manage Services", icon: LuFileText },
+      { href: "/dashboard/admin/transactions", label: "Transactions", icon: LuWallet },
+      { href: "/dashboard/admin/profile", label: "Profile Settings", icon: LuSettings },
     ],
   },
 };
@@ -152,7 +137,7 @@ function SidebarBody({ role, nav, profile, pathname, onNavigate }) {
           <div className="rounded-xl bg-[#ffecef] p-3.5 text-primary">
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium">Wedding Day</p>
-              <Calendar className="size-4" />
+              <LuCalendar className="size-4" />
             </div>
             <p className="mt-1.5 font-serif text-lg font-semibold leading-tight">
               {formatEventDate(profile.weddingDate)}
@@ -168,7 +153,7 @@ function SidebarBody({ role, nav, profile, pathname, onNavigate }) {
           onClick={onNavigate}
           className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
-          <ExternalLink className="size-4" />
+          <LuExternalLink className="size-4" />
           {roleKey === "customer" ? "Browse Services" : "Public Marketplace"}
         </Link>
       </div>
@@ -246,7 +231,7 @@ export default function DashboardShell({ role, children }) {
               className="inline-flex size-9 items-center justify-center rounded-lg border text-muted-foreground lg:hidden"
               aria-label="Open navigation"
             >
-              <Menu className="size-4" />
+              <LuMenu className="size-4" />
             </button>
             <p className="flex min-w-0 items-center gap-2 text-sm">
               <span className="hidden text-muted-foreground sm:inline">{nav.portal}</span>
@@ -271,17 +256,17 @@ export default function DashboardShell({ role, children }) {
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => router.push(getProfilePath(role))}>
-                <Settings className="size-4" /> Profile Settings
+                <LuSettings className="size-4" /> Profile Settings
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => router.push(getDashboardPath(role))}>
-                <User className="size-4" /> Dashboard Overview
+                <LuUser className="size-4" /> Dashboard Overview
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => router.push("/services")}>
-                <ExternalLink className="size-4" /> Public Marketplace
+                <LuExternalLink className="size-4" /> Public Marketplace
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onClick={handleLogout}>
-                <LogOut className="size-4" /> Logout
+                <LuLogOut className="size-4" /> Logout
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeft, XCircle } from "lucide-react";
+import { LuArrowLeft, LuCircleX } from "react-icons/lu"
 import { requireRole } from "@/lib/session";
 import Logo from "@/components/shared/Logo";
 
@@ -14,7 +14,7 @@ async function Content() {
       <div className="flex flex-1 items-center justify-center px-4 py-12">
         <div className="w-full max-w-lg rounded-2xl border bg-card p-8 text-center shadow-[0_10px_40px_rgba(41,37,37,0.06)]">
           <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#ffedeb] text-[#a73737]">
-            <XCircle className="size-7" />
+            <LuCircleX className="size-7" />
           </span>
           <h1 className="mt-5 font-serif text-3xl font-semibold">Checkout Cancelled</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -26,7 +26,7 @@ async function Content() {
               href="/dashboard/vendor/subscription"
               className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
             >
-              <ArrowLeft className="size-4" /> Back to Plans
+              <LuArrowLeft className="size-4" /> Back to Plans
             </Link>
             <Link
               href="/dashboard/vendor"

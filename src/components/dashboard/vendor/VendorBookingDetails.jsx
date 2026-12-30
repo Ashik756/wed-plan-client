@@ -2,16 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  AlertCircle,
-  CalendarDays,
-  CheckCircle2,
-  Clock,
-  Mail,
-  MapPin,
-  MessageSquare,
-  XCircle,
-} from "lucide-react";
+import { LuCircleAlert, LuCalendarDays, LuCircleCheckBig, LuClock, LuMail, LuMapPin, LuMessageSquare, LuCircleX } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import {
@@ -29,25 +20,25 @@ import { Button } from "@/components/ui/button";
 
 const STATUS_BANNERS = {
   pending: {
-    icon: Clock,
+    icon: LuClock,
     className: "border-[#f3d3a8] bg-[#fff6ea] text-[#904d00]",
     title: "Awaiting your response",
     text: "Review the couple's event details below, then accept or decline this booking request.",
   },
   accepted: {
-    icon: CheckCircle2,
+    icon: LuCircleCheckBig,
     className: "border-[#bfe0cc] bg-[#f1faf5] text-[#2c6a4a]",
     title: "Booking accepted",
     text: "You accepted this request. The couple can now see the confirmation in their dashboard.",
   },
   rejected: {
-    icon: XCircle,
+    icon: LuCircleX,
     className: "border-[#efc4bf] bg-[#fff6f5] text-[#a73737]",
     title: "Booking declined",
     text: "You declined this request. It remains on record for your booking history.",
   },
   cancelled: {
-    icon: AlertCircle,
+    icon: LuCircleAlert,
     className: "border-border bg-muted/50 text-muted-foreground",
     title: "Cancelled by customer",
     text: "The couple cancelled this request before it was processed.",
@@ -154,7 +145,7 @@ export default function VendorBookingDetails({ bookingId }) {
                   {customer?.name || "WedPlan Couple"}
                 </p>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <Mail className="size-3.5" /> {customer?.email || "Email unavailable"}
+                  <LuMail className="size-3.5" /> {customer?.email || "Email unavailable"}
                 </p>
               </div>
               <p className="text-xs text-muted-foreground">
@@ -171,21 +162,21 @@ export default function VendorBookingDetails({ bookingId }) {
               <div>
                 <dt className="text-xs font-medium text-muted-foreground">Event Date</dt>
                 <dd className="mt-1 inline-flex items-center gap-2 text-sm font-medium">
-                  <CalendarDays className="size-4 text-primary" />
+                  <LuCalendarDays className="size-4 text-primary" />
                   {formatEventDate(booking.eventDate)}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-muted-foreground">Event Location</dt>
                 <dd className="mt-1 inline-flex items-start gap-2 text-sm font-medium">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <LuMapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                   {booking.eventLocation}
                 </dd>
               </div>
               <div className="sm:col-span-2">
                 <dt className="text-xs font-medium text-muted-foreground">Customer Message</dt>
                 <dd className="mt-1 flex gap-2 text-sm leading-relaxed">
-                  <MessageSquare className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <LuMessageSquare className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span className="whitespace-pre-line">
                     {booking.message || "No additional message was included."}
                   </span>
@@ -219,7 +210,7 @@ export default function VendorBookingDetails({ bookingId }) {
                   {service?.serviceName}
                 </h3>
                 <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <MapPin className="size-4" /> {service?.location}
+                  <LuMapPin className="size-4" /> {service?.location}
                 </p>
                 <p className="mt-3 font-serif text-2xl font-semibold">
                   {formatCurrency(service?.price)}
@@ -250,7 +241,7 @@ export default function VendorBookingDetails({ bookingId }) {
                     onClick={() => setActionTarget("accepted")}
                     disabled={processing}
                   >
-                    <CheckCircle2 className="size-4" /> Accept Booking Request
+                    <LuCircleCheckBig className="size-4" /> Accept Booking Request
                   </Button>
                   <Button
                     variant="outline"
@@ -258,7 +249,7 @@ export default function VendorBookingDetails({ bookingId }) {
                     onClick={() => setActionTarget("rejected")}
                     disabled={processing}
                   >
-                    <XCircle className="size-4" /> Reject Request
+                    <LuCircleX className="size-4" /> Reject Request
                   </Button>
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">

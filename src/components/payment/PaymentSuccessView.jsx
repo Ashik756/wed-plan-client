@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, Clock, Loader2, Sparkles, XCircle } from "lucide-react";
+import { LuCircleCheckBig, LuClock, LuLoaderCircle, LuSparkles, LuCircleX } from "react-icons/lu"
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatEventDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -75,7 +75,7 @@ export default function PaymentSuccessView() {
           {state.status === "loading" ? (
             <>
               <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-muted text-primary">
-                <Loader2 className="size-6 animate-spin" />
+                <LuLoaderCircle className="size-6 animate-spin" />
               </span>
               <h1 className="mt-5 font-serif text-3xl font-semibold">Verifying Payment</h1>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -85,7 +85,7 @@ export default function PaymentSuccessView() {
           ) : completed ? (
             <>
               <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#e6f4ec] text-[#2c6a4a]">
-                <CheckCircle2 className="size-7" />
+                <LuCircleCheckBig className="size-7" />
               </span>
               <h1 className="mt-5 font-serif text-3xl font-semibold">Premium Plan Activated</h1>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -96,7 +96,7 @@ export default function PaymentSuccessView() {
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-muted-foreground">Plan</span>
                   <span className="inline-flex items-center gap-1 font-semibold text-[#8a641f]">
-                    <Sparkles className="size-3.5" /> Premium Vendor
+                    <LuSparkles className="size-3.5" /> Premium Vendor
                   </span>
                 </div>
                 {state.transaction && (
@@ -132,7 +132,7 @@ export default function PaymentSuccessView() {
           ) : state.status === "pending" ? (
             <>
               <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#ffe9d6] text-[#904d00]">
-                <Clock className="size-7" />
+                <LuClock className="size-7" />
               </span>
               <h1 className="mt-5 font-serif text-3xl font-semibold">Payment Processing</h1>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -156,7 +156,7 @@ export default function PaymentSuccessView() {
           ) : (
             <>
               <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#ffedeb] text-[#a73737]">
-                <XCircle className="size-7" />
+                <LuCircleX className="size-7" />
               </span>
               <h1 className="mt-5 font-serif text-3xl font-semibold">Payment Not Confirmed</h1>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

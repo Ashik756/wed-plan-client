@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AlertCircle, ArrowLeft } from "lucide-react";
+import { LuCircleAlert, LuArrowLeft } from "react-icons/lu"
 import { Button } from "@/components/ui/button";
 
 export function PageHeader({ title, description, actions, children }) {
@@ -71,7 +71,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
 export function ErrorState({ message = "Something went wrong", onRetry }) {
   return (
     <div className="rounded-xl border border-[#f0c9c5] bg-[#fff8f7] p-6 text-center">
-      <AlertCircle className="mx-auto size-6 text-destructive" />
+      <LuCircleAlert className="mx-auto size-6 text-destructive" />
       <h3 className="mt-2 font-serif text-lg font-semibold">Unable to load this page</h3>
       <p className="mt-1 text-sm text-muted-foreground">{message}</p>
       {onRetry ? (
@@ -89,7 +89,7 @@ export function BackLink({ href, children }) {
       href={href}
       className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
     >
-      <ArrowLeft className="size-4" /> {children}
+      <LuArrowLeft className="size-4" /> {children}
     </Link>
   );
 }

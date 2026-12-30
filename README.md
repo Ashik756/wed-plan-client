@@ -14,7 +14,7 @@ A full-stack wedding-planning marketplace where couples discover wedding service
 
 ### Public
 
-- **Home** — hero, curated wedding categories with live listing counts, featured services, how-it-works, benefits, and testimonials.
+- **Home** — hero with static marketplace stats, featured services, how-it-works, and benefits.
 - **Browse Services** — search, category, location, and sort filters synced with the URL, debounced search, price formatting, pagination, skeleton loading, empty and error states. Only approved + active listings appear.
 - **Service Details** *(protected)* — image gallery, pricing, vendor card, and a booking request form for customers (event date, location, message). Unauthenticated visitors are redirected to sign in and returned to the service afterwards.
 - **Legal pages** — Privacy Policy and Terms of Service.
@@ -39,7 +39,7 @@ A full-stack wedding-planning marketplace where couples discover wedding service
 
 - Overview with platform stats, pending approval queue, vendor plan mix, recent transactions, and quick links.
 - Manage Users with role tabs, search, pagination, user details, and block/unblock (admins cannot be blocked).
-- Manage Services moderation with tabs, search, pagination, review screen, approve/reject, and delete.
+- Manage Services moderation with tabs, search, pagination, review screen, and approve/reject.
 - Transactions — subscription revenue summary, verified Stripe transaction list, search and status filters.
 - Profile settings.
 
@@ -64,7 +64,7 @@ No service reviews/ratings, guest count, booking deposits, platform fees, or for
 - **MongoDB** driver
 - **Stripe Checkout** subscriptions (server-created; webhook-driven)
 - **ImgBB** image uploads via the server proxy
-- **Motion** animations, **lucide-react** icons, **sonner** toasts
+- **Motion** animations, **react-icons** icon library, **sonner** toasts
 
 ## Design System
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
+import { LuChevronLeft, LuChevronRight, LuRotateCcw, LuSearch, LuSlidersHorizontal } from "react-icons/lu"
 import { publicFetch } from "@/lib/api";
 import { CATEGORIES } from "@/lib/format";
 import ServiceCard from "@/components/shared/ServiceCard";
@@ -148,7 +148,7 @@ export default function BrowseServices() {
         <Link href="/" className="hover:text-primary">
           Home
         </Link>
-        <ChevronRight className="size-3.5" />
+        <LuChevronRight className="size-3.5" />
         <span className="text-foreground">Browse Services</span>
       </nav>
 
@@ -179,7 +179,7 @@ export default function BrowseServices() {
               Search services or vendors
             </label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <LuSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="service-search"
                 value={searchInput}
@@ -273,7 +273,7 @@ export default function BrowseServices() {
           disabled={!hasFilters}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-opacity hover:underline disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <RotateCcw className="size-3.5" /> Reset Filters
+          <LuRotateCcw className="size-3.5" /> Reset Filters
         </button>
       </div>
 
@@ -302,14 +302,14 @@ export default function BrowseServices() {
       ) : data.items.length === 0 ? (
         <div className="mt-5 rounded-xl border border-dashed bg-card p-10 text-center">
           <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <SlidersHorizontal className="size-5" />
+            <LuSlidersHorizontal className="size-5" />
           </span>
           <h2 className="mt-4 font-serif text-xl font-semibold">No services match your filters</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
             Try a broader category or clear your search to see all approved wedding services.
           </p>
           <Button variant="outline" className="mt-5" onClick={resetFilters}>
-            <RotateCcw className="size-3.5" /> Reset Filters
+            <LuRotateCcw className="size-3.5" /> Reset Filters
           </Button>
         </div>
       ) : (
@@ -331,7 +331,7 @@ export default function BrowseServices() {
                 onClick={() => goToPage(data.page - 1)}
                 className="inline-flex h-9 items-center gap-1 rounded-lg border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ChevronLeft className="size-4" /> Previous
+                <LuChevronLeft className="size-4" /> Previous
               </button>
               {pageNumbers.map((item) => (
                 <button
@@ -354,7 +354,7 @@ export default function BrowseServices() {
                 onClick={() => goToPage(data.page + 1)}
                 className="inline-flex h-9 items-center gap-1 rounded-lg border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Next <ChevronRight className="size-4" />
+                Next <LuChevronRight className="size-4" />
               </button>
             </div>
           </div>

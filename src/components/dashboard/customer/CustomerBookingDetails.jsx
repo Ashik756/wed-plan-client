@@ -3,17 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  AlertCircle,
-  CalendarDays,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  MapPin,
-  MessageSquare,
-  Sparkles,
-  XCircle,
-} from "lucide-react";
+import { LuCircleAlert, LuCalendarDays, LuCircleCheckBig, LuClock, LuExternalLink, LuMapPin, LuMessageSquare, LuSparkles, LuCircleX } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import {
@@ -35,25 +25,25 @@ import { Button } from "@/components/ui/button";
 
 const STATUS_BANNERS = {
   pending: {
-    icon: Clock,
+    icon: LuClock,
     className: "border-[#f3d3a8] bg-[#fff6ea] text-[#904d00]",
     title: "Awaiting vendor response",
     text: "The vendor will review your event details and accept or decline your request from their dashboard.",
   },
   accepted: {
-    icon: CheckCircle2,
+    icon: LuCircleCheckBig,
     className: "border-[#bfe0cc] bg-[#f1faf5] text-[#2c6a4a]",
     title: "Booking accepted",
     text: "The vendor has accepted your request. Reach out to confirm final details directly with them.",
   },
   rejected: {
-    icon: XCircle,
+    icon: LuCircleX,
     className: "border-[#efc4bf] bg-[#fff6f5] text-[#a73737]",
     title: "Booking declined",
     text: "The vendor could not take this booking. You can browse other approved services for your date.",
   },
   cancelled: {
-    icon: AlertCircle,
+    icon: LuCircleAlert,
     className: "border-border bg-muted/50 text-muted-foreground",
     title: "Booking cancelled",
     text: "You cancelled this pending request. You are welcome to submit a new request with updated details.",
@@ -136,7 +126,7 @@ export default function CustomerBookingDetails({ bookingId }) {
         </div>
         {booking.status === "pending" && (
           <Button variant="outline" onClick={() => setConfirmOpen(true)}>
-            <XCircle className="size-4" /> Cancel Request
+            <LuCircleX className="size-4" /> Cancel Request
           </Button>
         )}
       </div>
@@ -174,7 +164,7 @@ export default function CustomerBookingDetails({ bookingId }) {
                   {service?.serviceName}
                 </h3>
                 <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <MapPin className="size-4" /> {service?.location || "Location not specified"}
+                  <LuMapPin className="size-4" /> {service?.location || "Location not specified"}
                 </p>
                 <p className="mt-3 font-serif text-2xl font-semibold">
                   {formatCurrency(service?.price)}
@@ -184,7 +174,7 @@ export default function CustomerBookingDetails({ bookingId }) {
                     href={`/services/${booking.serviceId}`}
                     className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
-                    View Service Page <ExternalLink className="size-3.5" />
+                    View Service Page <LuExternalLink className="size-3.5" />
                   </Link>
                 )}
               </div>
@@ -199,21 +189,21 @@ export default function CustomerBookingDetails({ bookingId }) {
               <div>
                 <dt className="text-xs font-medium text-muted-foreground">Event Date</dt>
                 <dd className="mt-1 inline-flex items-center gap-2 text-sm font-medium">
-                  <CalendarDays className="size-4 text-primary" />
+                  <LuCalendarDays className="size-4 text-primary" />
                   {formatEventDate(booking.eventDate)}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-muted-foreground">Event Location</dt>
                 <dd className="mt-1 inline-flex items-start gap-2 text-sm font-medium">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <LuMapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                   {booking.eventLocation}
                 </dd>
               </div>
               <div className="sm:col-span-2">
                 <dt className="text-xs font-medium text-muted-foreground">Additional Message</dt>
                 <dd className="mt-1 flex gap-2 text-sm leading-relaxed">
-                  <MessageSquare className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <LuMessageSquare className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span className="whitespace-pre-line">
                     {booking.message || "No additional message was included."}
                   </span>
@@ -237,7 +227,7 @@ export default function CustomerBookingDetails({ bookingId }) {
                   <p className="truncate font-semibold">{vendor?.name || "WedPlan Vendor"}</p>
                   {vendor?.isPremium ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#f3dfb8] px-2 py-0.5 text-[10px] font-semibold text-[#412d00]">
-                      <Sparkles className="size-3" /> Premium
+                      <LuSparkles className="size-3" /> Premium
                     </span>
                   ) : null}
                 </div>

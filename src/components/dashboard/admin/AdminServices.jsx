@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, FileText, Search } from "lucide-react";
+import { LuChevronLeft, LuChevronRight, LuFileText, LuSearch } from "react-icons/lu"
 import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/format";
 import {
@@ -78,7 +78,7 @@ export default function AdminServices() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
         <div className="relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <LuSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
@@ -114,7 +114,7 @@ export default function AdminServices() {
         <ErrorState message={error} onRetry={load} />
       ) : !data?.items?.length ? (
         <EmptyState
-          icon={FileText}
+          icon={LuFileText}
           title={status || search ? "No matching services" : "No services submitted yet"}
           description={
             status === "pending"
@@ -218,7 +218,7 @@ export default function AdminServices() {
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
                 className="inline-flex h-9 items-center gap-1 rounded-lg border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ChevronLeft className="size-4" /> Previous
+                <LuChevronLeft className="size-4" /> Previous
               </button>
               {Array.from({ length: data.pages }).slice(0, 7).map((_, index) => (
                 <button
@@ -240,7 +240,7 @@ export default function AdminServices() {
                 onClick={() => setPage((current) => Math.min(data.pages, current + 1))}
                 className="inline-flex h-9 items-center gap-1 rounded-lg border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Next <ChevronRight className="size-4" />
+                Next <LuChevronRight className="size-4" />
               </button>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
+import { LuLayoutDashboard, LuLogOut, LuMenu, LuSettings, LuX } from "react-icons/lu"
 import { authClient } from "@/lib/auth-client";
 import { getDashboardPath, getProfilePath } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -101,7 +101,7 @@ export default function Navbar() {
             router.push(getDashboardPath(user.role));
           }}
         >
-          <LayoutDashboard className="size-4" /> Dashboard
+          <LuLayoutDashboard className="size-4" /> Dashboard
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => {
@@ -109,11 +109,11 @@ export default function Navbar() {
             router.push(getProfilePath(user.role));
           }}
         >
-          <Settings className="size-4" /> Profile Settings
+          <LuSettings className="size-4" /> Profile Settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onClick={handleLogout}>
-          <LogOut className="size-4" /> Logout
+          <LuLogOut className="size-4" /> Logout
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -160,7 +160,7 @@ export default function Navbar() {
           aria-label="Toggle menu"
           aria-expanded={open}
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <LuX className="size-5" /> : <LuMenu className="size-5" />}
         </button>
       </nav>
 

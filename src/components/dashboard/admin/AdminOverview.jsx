@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { FileText, Users, Wallet } from "lucide-react";
+import { LuFileText, LuUsers, LuWallet } from "react-icons/lu"
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatDate } from "@/lib/format";
 import {
@@ -59,7 +59,7 @@ export default function AdminOverview() {
               Manage Users
             </Button>
             <Button nativeButton={false} render={<Link href="/dashboard/admin/services?status=pending" />}>
-              <FileText className="size-4" />
+              <LuFileText className="size-4" />
               {stats.pendingServices > 0
                 ? `Review ${stats.pendingServices} Service${stats.pendingServices === 1 ? "" : "s"}`
                 : "Manage Services"}
@@ -116,7 +116,7 @@ export default function AdminOverview() {
           {pendingServices.length === 0 ? (
             <div className="p-5">
               <EmptyState
-                icon={FileText}
+                icon={LuFileText}
                 title="No pending services"
                 description="Every vendor submission has been reviewed. New listings will appear here for moderation."
                 action={
@@ -240,15 +240,15 @@ export default function AdminOverview() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/30 px-5 py-4 text-sm text-muted-foreground">
         <p className="flex items-center gap-2">
-          <Users className="size-4 text-primary" />
+          <LuUsers className="size-4 text-primary" />
           Manage couples, vendors, and account access from the user directory.
         </p>
         <div className="flex gap-2">
           <Button nativeButton={false} variant="outline" size="sm" render={<Link href="/dashboard/admin/users" />}>
-            <Users className="size-3.5" /> Users
+            <LuUsers className="size-3.5" /> Users
           </Button>
           <Button nativeButton={false} variant="outline" size="sm" render={<Link href="/dashboard/admin/transactions" />}>
-            <Wallet className="size-3.5" /> Transactions
+            <LuWallet className="size-3.5" /> Transactions
           </Button>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Check, CreditCard, Crown, Info, Loader2, Sparkles } from "lucide-react";
+import { LuCheck, LuCreditCard, LuCrown, LuInfo, LuLoaderCircle, LuSparkles } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { formatEventDate } from "@/lib/format";
@@ -105,7 +105,7 @@ export default function VendorSubscription() {
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-5">
         <div className="flex items-center gap-4">
           <span className="flex size-11 items-center justify-center rounded-full bg-[#f3ece8] text-primary">
-            <CreditCard className="size-5" />
+            <LuCreditCard className="size-5" />
           </span>
           <div>
             <p className="font-semibold">Current Plan: {premium ? "Premium Plan" : "Free Plan"}</p>
@@ -136,7 +136,7 @@ export default function VendorSubscription() {
             {FREE_FEATURES.map((feature) => (
               <li key={feature} className="flex items-center gap-2.5">
                 <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#e6f4ec] text-[#2c6a4a]">
-                  <Check className="size-3" />
+                  <LuCheck className="size-3" />
                 </span>
                 {feature}
               </li>
@@ -161,7 +161,7 @@ export default function VendorSubscription() {
               </p>
             </div>
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#ecd6ae] px-2.5 py-1 text-[11px] font-semibold text-[#412d00]">
-              <Crown className="size-3" /> Recommended
+              <LuCrown className="size-3" /> Recommended
             </span>
           </div>
 
@@ -180,7 +180,7 @@ export default function VendorSubscription() {
                       : "bg-[#f3dfb8] text-[#8a641f]"
                   }`}
                 >
-                  <Check className="size-3" />
+                  <LuCheck className="size-3" />
                 </span>
                 {feature}
               </li>
@@ -202,11 +202,11 @@ export default function VendorSubscription() {
             <Button className="mt-6 h-10 w-full" onClick={handleUpgrade} disabled={upgrading}>
               {upgrading ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" /> Redirecting to Stripe...
+                  <LuLoaderCircle className="size-4 animate-spin" /> Redirecting to Stripe...
                 </>
               ) : (
                 <>
-                  <Sparkles className="size-4" /> Upgrade to Premium
+                  <LuSparkles className="size-4" /> Upgrade to Premium
                 </>
               )}
             </Button>
@@ -215,7 +215,7 @@ export default function VendorSubscription() {
       </div>
 
       <div className="flex gap-3 rounded-xl border bg-muted/40 p-4 text-sm text-muted-foreground">
-        <Info className="mt-0.5 size-4 shrink-0 text-primary" />
+        <LuInfo className="mt-0.5 size-4 shrink-0 text-primary" />
         <p>
           Premium is activated automatically after Stripe confirms your payment through a verified
           webhook. Payment status cannot be changed manually by vendors or administrators. You may

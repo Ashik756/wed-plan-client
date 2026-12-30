@@ -2,35 +2,26 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarHeart,
-  CheckCircle2,
-  Heart,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { LuArrowRight, LuCalendarHeart, LuHeart, LuSearch, LuShieldCheck, LuSparkles, LuStar } from "react-icons/lu"
 import { motion, useReducedMotion } from "motion/react";
 import { publicFetch } from "@/lib/api";
 import ServiceCard from "@/components/shared/ServiceCard";
 
 const steps = [
   {
-    icon: Search,
+    icon: LuSearch,
     title: "Discover Services",
     description:
       "Filter by category, city, and budget to explore curated wedding packages with upfront pricing.",
   },
   {
-    icon: ShieldCheck,
+    icon: LuShieldCheck,
     title: "Choose Your Vendor",
     description:
       "Review verified profiles, real portfolios, and compare services to find the right match.",
   },
   {
-    icon: CalendarHeart,
+    icon: LuCalendarHeart,
     title: "Request Your Booking",
     description:
       "Send your event date and venue details in one click, then track vendor responses in your dashboard.",
@@ -39,50 +30,29 @@ const steps = [
 
 const benefits = [
   {
-    icon: ShieldCheck,
+    icon: LuShieldCheck,
     title: "Verified Service Providers",
     description: "Every vendor is reviewed by our marketplace team before going live.",
   },
   {
-    icon: CalendarHeart,
+    icon: LuCalendarHeart,
     title: "Easy Booking Process",
     description: "Submit inquiries with event details and track responses in real time.",
   },
   {
-    icon: Sparkles,
+    icon: LuSparkles,
     title: "Multiple Services in One Place",
     description: "Book venues, photography, florals, catering, and more under one roof.",
   },
   {
-    icon: Star,
+    icon: LuStar,
     title: "Trusted Vendors",
     description: "Transparent pricing and Premium Vendor badges highlight top specialists.",
   },
   {
-    icon: Heart,
+    icon: LuHeart,
     title: "Convenient Wedding Planning",
     description: "Keep every booking request and milestone organized in your personal dashboard.",
-  },
-];
-
-const testimonials = [
-  {
-    quote:
-      "We found our glasshouse venue and film photographer in one weekend. Having every conversation in one dashboard kept us calm and aligned.",
-    name: "Elena & Marcus",
-    meta: "Napa Valley · Sep 2026",
-  },
-  {
-    quote:
-      "Clear pricing made all the difference. Instead of waiting weeks for email quotes, we compared three florists side by side and booked within 48 hours.",
-    name: "Priya & Daniel",
-    meta: "Austin, TX · Aug 2026",
-  },
-  {
-    quote:
-      "Every vendor we contacted was responsive and vetted. Our catering team from Saffron & Table turned the first-course dinner into our guests' favorite memory.",
-    name: "Hannah & Leo",
-    meta: "Hudson Valley · Oct 2026",
   },
 ];
 
@@ -138,7 +108,7 @@ export default function HomePage() {
                 })}
           >
             <p className="inline-flex items-center gap-2 rounded-full border border-[#e9d9d0] bg-card px-3 py-1 text-xs font-medium text-primary">
-              <Heart className="size-3.5" /> Curated Wedding Marketplace
+              <LuHeart className="size-3.5" /> Curated Wedding Marketplace
             </p>
             <h1 className="mt-5 max-w-xl font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[56px]">
               Plan Your Perfect Wedding, All in One Place.
@@ -153,7 +123,7 @@ export default function HomePage() {
                 href="/services"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
               >
-                Explore Wedding Services <ArrowRight className="size-4" />
+                Explore Wedding Services <LuArrowRight className="size-4" />
               </Link>
               <Link
                 href="/sign-up"
@@ -220,7 +190,7 @@ export default function HomePage() {
               href="/services"
               className="inline-flex items-center gap-1.5 rounded-lg border bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"
             >
-              Explore All Services <ArrowRight className="size-4" />
+              Explore All Services <LuArrowRight className="size-4" />
             </Link>
           </motion.div>
 
@@ -332,44 +302,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t bg-[#f7f3ee] py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6">
-          <motion.div {...motionProps}>
-            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">
-              Stories from Newlyweds
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              How couples brought their wedding vision together on WedPlan.
-            </p>
-          </motion.div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {testimonials.map((testimonial) => (
-              <motion.figure
-                key={testimonial.name}
-                className="rounded-xl border bg-card p-6"
-                {...motionProps}
-              >
-                <div className="flex gap-1 text-[#c9a96e]">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} className="size-3.5 fill-current" />
-                  ))}
-                </div>
-                <blockquote className="mt-4 text-sm leading-relaxed text-foreground/85">
-                  “{testimonial.quote}”
-                </blockquote>
-                <figcaption className="mt-5 border-t pt-4">
-                  <p className="text-sm font-semibold">{testimonial.name}</p>
-                  <p className="text-xs text-muted-foreground">{testimonial.meta}</p>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-          <div className="mt-10 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <CheckCircle2 className="size-4 text-[#2c6a4a]" />
-            Trusted by couples and wedding professionals across the country
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

@@ -3,16 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  CalendarDays,
-  CheckCircle2,
-  ChevronRight,
-  Loader2,
-  MapPin,
-  Send,
-  Sparkles,
-} from "lucide-react";
+import { LuArrowLeft, LuCalendarDays, LuCircleCheckBig, LuChevronRight, LuLoaderCircle, LuMapPin, LuSend, LuSparkles } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch, publicFetch } from "@/lib/api";
 import { formatCurrency, formatMemberSince } from "@/lib/format";
@@ -119,11 +110,11 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
         <Link href="/" className="hover:text-primary">
           Home
         </Link>
-        <ChevronRight className="size-3.5" />
+        <LuChevronRight className="size-3.5" />
         <Link href="/services" className="hover:text-primary">
           Browse Services
         </Link>
-        <ChevronRight className="size-3.5" />
+        <LuChevronRight className="size-3.5" />
         <span className="max-w-[220px] truncate text-foreground">
           {service?.serviceName || "Service Details"}
         </span>
@@ -143,7 +134,7 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
             href="/services"
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
           >
-            <ArrowLeft className="size-4" /> Back to Browse Services
+            <LuArrowLeft className="size-4" /> Back to Browse Services
           </Link>
         </div>
       ) : (
@@ -194,7 +185,7 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
                   {formatCurrency(service.price)}
                 </p>
                 <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <MapPin className="size-4" /> {service.location}
+                  <LuMapPin className="size-4" /> {service.location}
                 </p>
               </div>
 
@@ -211,7 +202,7 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
                   { title: "Track Every Request", text: "Follow status updates in your customer dashboard." },
                 ].map((item) => (
                   <div key={item.title} className="flex gap-2.5">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <LuCircleCheckBig className="mt-0.5 size-4 shrink-0 text-primary" />
                     <div>
                       <p className="text-sm font-semibold">{item.title}</p>
                       <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
@@ -231,7 +222,7 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
                     </h2>
                     {vendor?.isPremium ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#f3dfb8] px-2.5 py-0.5 text-[11px] font-semibold text-[#412d00]">
-                        <Sparkles className="size-3" /> Premium Vendor
+                        <LuSparkles className="size-3" /> Premium Vendor
                       </span>
                     ) : null}
                   </div>
@@ -260,7 +251,7 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
                   <div className="space-y-1.5">
                     <Label htmlFor="eventDate">Event Date</Label>
                     <div className="relative">
-                      <CalendarDays className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <LuCalendarDays className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                       <Input
                         id="eventDate"
                         type="date"
@@ -276,7 +267,7 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
                   <div className="space-y-1.5">
                     <Label htmlFor="eventLocation">Event Location</Label>
                     <div className="relative">
-                      <MapPin className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <LuMapPin className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                       <Input
                         id="eventLocation"
                         value={eventLocation}
@@ -303,11 +294,11 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
                   <Button type="submit" className="h-10 w-full" disabled={submitting}>
                     {submitting ? (
                       <>
-                        <Loader2 className="size-4 animate-spin" /> Submitting...
+                        <LuLoaderCircle className="size-4 animate-spin" /> Submitting...
                       </>
                     ) : (
                       <>
-                        <Send className="size-4" /> Submit Booking Request
+                        <LuSend className="size-4" /> Submit Booking Request
                       </>
                     )}
                   </Button>

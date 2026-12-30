@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Ban, LogOut, Mail } from "lucide-react";
+import { LuBan, LuLogOut, LuMail } from "react-icons/lu"
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/shared/Logo";
@@ -20,7 +20,7 @@ export default function BlockedPage() {
       <Logo className="mb-8" />
       <div className="w-full max-w-md rounded-2xl border bg-card p-8 text-center shadow-[0_10px_40px_rgba(41,37,37,0.06)]">
         <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#ffedeb] text-[#a73737]">
-          <Ban className="size-6" />
+          <LuBan className="size-6" />
         </span>
         <h1 className="mt-5 font-serif text-3xl font-semibold">Account Blocked</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -33,11 +33,11 @@ export default function BlockedPage() {
             href="mailto:concierge@wedplan.com"
             className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
           >
-            <Mail className="size-3" /> concierge@wedplan.com
+            <LuMail className="size-3" /> concierge@wedplan.com
           </a>
         </div>
         <Button className="mt-6 h-10 w-full" onClick={handleSignOut}>
-          <LogOut className="size-4" /> Sign Out
+          <LuLogOut className="size-4" /> Sign Out
         </Button>
       </div>
     </main>

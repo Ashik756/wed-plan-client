@@ -2,19 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Ban,
-  Briefcase,
-  CalendarDays,
-  CreditCard,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-  UserCheck,
-  Wallet,
-} from "lucide-react";
+import { LuBan, LuBriefcase, LuCalendarDays, LuCreditCard, LuMail, LuMapPin, LuPhone, LuShieldCheck, LuSparkles, LuUserCheck, LuWallet } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import {
@@ -129,11 +117,11 @@ export default function AdminUserDetails({ userId }) {
           >
             {user.isBlocked ? (
               <>
-                <UserCheck className="size-4" /> Unblock User
+                <LuUserCheck className="size-4" /> Unblock User
               </>
             ) : (
               <>
-                <Ban className="size-4" /> Block User
+                <LuBan className="size-4" /> Block User
               </>
             )}
           </Button>
@@ -176,25 +164,25 @@ export default function AdminUserDetails({ userId }) {
               <div>
                 <dt className="text-xs text-muted-foreground">Email</dt>
                 <dd className="mt-1 flex items-center gap-1.5 break-all font-medium">
-                  <Mail className="size-3.5 text-primary" /> {user.email}
+                  <LuMail className="size-3.5 text-primary" /> {user.email}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">Phone</dt>
                 <dd className="mt-1 flex items-center gap-1.5 font-medium">
-                  <Phone className="size-3.5 text-primary" /> {user.phone || "—"}
+                  <LuPhone className="size-3.5 text-primary" /> {user.phone || "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">Location</dt>
                 <dd className="mt-1 flex items-center gap-1.5 font-medium">
-                  <MapPin className="size-3.5 text-primary" /> {user.location || "—"}
+                  <LuMapPin className="size-3.5 text-primary" /> {user.location || "—"}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">Joined</dt>
                 <dd className="mt-1 flex items-center gap-1.5 font-medium">
-                  <CalendarDays className="size-3.5 text-primary" /> {formatDate(user.createdAt)}
+                  <LuCalendarDays className="size-3.5 text-primary" /> {formatDate(user.createdAt)}
                 </dd>
               </div>
               {user.role === "vendor" && (
@@ -202,17 +190,17 @@ export default function AdminUserDetails({ userId }) {
                   <div>
                     <dt className="text-xs text-muted-foreground">Business Name</dt>
                     <dd className="mt-1 flex items-center gap-1.5 font-medium">
-                      <Briefcase className="size-3.5 text-primary" /> {user.businessName || "—"}
+                      <LuBriefcase className="size-3.5 text-primary" /> {user.businessName || "—"}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-muted-foreground">Subscription</dt>
                     <dd className="mt-1 flex flex-wrap items-center gap-2 font-medium">
-                      <CreditCard className="size-3.5 text-primary" />
+                      <LuCreditCard className="size-3.5 text-primary" />
                       {premium ? "Premium Plan" : "Free Plan"}
                       {premium && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#f3dfb8] px-2 py-0.5 text-[10px] font-semibold text-[#412d00]">
-                          <Sparkles className="size-3" /> Premium
+                          <LuSparkles className="size-3" /> Premium
                         </span>
                       )}
                     </dd>
@@ -342,7 +330,7 @@ export default function AdminUserDetails({ userId }) {
             <h2 className="font-serif text-xl font-semibold">Account Access</h2>
             {user.role === "admin" ? (
               <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
-                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#2c6a4a]" />
+                <LuShieldCheck className="mt-0.5 size-4 shrink-0 text-[#2c6a4a]" />
                 Administrator accounts cannot be blocked. Admin access is managed directly in the
                 database.
               </p>
@@ -360,11 +348,11 @@ export default function AdminUserDetails({ userId }) {
                 >
                   {user.isBlocked ? (
                     <>
-                      <UserCheck className="size-4" /> Unblock User
+                      <LuUserCheck className="size-4" /> Unblock User
                     </>
                   ) : (
                     <>
-                      <Ban className="size-4" /> Block User
+                      <LuBan className="size-4" /> Block User
                     </>
                   )}
                 </Button>
@@ -375,7 +363,7 @@ export default function AdminUserDetails({ userId }) {
           {user.role === "vendor" && (
             <section className="rounded-xl border border-[#d8b97f] bg-card p-5 ring-1 ring-[#e8d3aa]">
               <div className="flex items-center gap-2 text-[#8a641f]">
-                <Wallet className="size-4" />
+                <LuWallet className="size-4" />
                 <h2 className="font-serif text-lg font-semibold">Payment Status</h2>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

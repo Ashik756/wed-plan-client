@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Clock, MapPin, Search } from "lucide-react";
+import { LuCalendarDays, LuClock, LuMapPin, LuSearch } from "react-icons/lu"
 import { apiFetch } from "@/lib/api";
 import {
   bookingStatusLabel,
@@ -99,7 +99,7 @@ export default function VendorBookings() {
           ))}
         </div>
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <LuSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
@@ -116,7 +116,7 @@ export default function VendorBookings() {
         <ErrorState message={error} onRetry={load} />
       ) : !data?.items?.length ? (
         <EmptyState
-          icon={CalendarDays}
+          icon={LuCalendarDays}
           title={status || search ? "No matching requests" : "No booking requests yet"}
           description={
             status || search
@@ -179,13 +179,13 @@ export default function VendorBookings() {
                 </div>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
-                    <CalendarDays className="size-3.5" /> {formatEventDate(booking.eventDate)}
+                    <LuCalendarDays className="size-3.5" /> {formatEventDate(booking.eventDate)}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="size-3.5" /> {booking.eventLocation}
+                    <LuMapPin className="size-3.5" /> {booking.eventLocation}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="size-3.5" /> {formatDate(booking.createdAt)}
+                    <LuClock className="size-3.5" /> {formatDate(booking.createdAt)}
                   </span>
                   <span className="font-medium text-foreground">
                     {formatCurrency(booking.service?.price)}

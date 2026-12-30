@@ -2,19 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import {
-  AlertCircle,
-  CalendarDays,
-  CheckCircle2,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-  Trash2,
-  XCircle,
-} from "lucide-react";
+import { LuCircleAlert, LuCalendarDays, LuCircleCheckBig, LuMail, LuMapPin, LuPhone, LuShieldCheck, LuSparkles, LuCircleX } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import {
@@ -36,26 +24,25 @@ import { Button } from "@/components/ui/button";
 const STATUS_NOTICES = {
   pending: {
     className: "border-[#f3d3a8] bg-[#fff6ea] text-[#904d00]",
-    icon: AlertCircle,
+    icon: LuCircleAlert,
     title: "Pending Moderation",
     text: "This service is hidden from the public marketplace until you approve it. Review the gallery, description, and pricing carefully before deciding.",
   },
   approved: {
     className: "border-[#bfe0cc] bg-[#f1faf5] text-[#2c6a4a]",
-    icon: CheckCircle2,
+    icon: LuCircleCheckBig,
     title: "Approved & Published",
     text: "This service is approved. If the vendor marks it active, it appears in public search results and featured listings.",
   },
   rejected: {
     className: "border-[#efc4bf] bg-[#fff6f5] text-[#a73737]",
-    icon: XCircle,
+    icon: LuCircleX,
     title: "Rejected",
     text: "This service is hidden from the public marketplace. The vendor can edit the listing to resubmit it for approval.",
   },
 };
 
 export default function AdminServiceReviewDetails({ serviceId }) {
-  const router = useRouter();
   const [service, setService] = useState(null);
   const [vendor, setVendor] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -88,12 +75,6 @@ export default function AdminServiceReviewDetails({ serviceId }) {
     if (!actionTarget) return;
     setProcessing(true);
     try {
-      if (actionTarget === "delete") {
-        const result = await apiFetch(`/api/admin/services/${serviceId}`, { method: "DELETE" });
-        toast.success(result.message || "Service deleted successfully");
-        router.push("/dashboard/admin/services");
-        return;
-      }
       const result = await apiFetch(`/api/admin/services/${serviceId}/status`, {
         method: "PATCH",
         body: { status: actionTarget },
@@ -144,17 +125,14 @@ export default function AdminServiceReviewDetails({ serviceId }) {
         <div className="flex flex-wrap gap-2">
           {service.status !== "approved" && (
             <Button onClick={() => setActionTarget("approved")}>
-              <CheckCircle2 className="size-4" /> Approve Service
+              <LuCircleCheckBig className="size-4" /> Approve Service
             </Button>
           )}
           {service.status !== "rejected" && (
             <Button variant="destructive" onClick={() => setActionTarget("rejected")}>
-              <XCircle className="size-4" /> Reject Service
+              <LuCircleX className="size-4" /> Reject Service
             </Button>
           )}
-          <Button variant="outline" onClick={() => setActionTarget("delete")}>
-            <Trash2 className="size-4" /> Delete
-          </Button>
         </div>
       </div>
 
@@ -218,19 +196,19 @@ export default function AdminServiceReviewDetails({ serviceId }) {
               <div>
                 <dt className="text-xs text-muted-foreground">Location</dt>
                 <dd className="mt-1 inline-flex items-center gap-1.5 font-medium">
-                  <MapPin className="size-4 text-primary" /> {service.location}
+                  <LuMapPin className="size-4 text-primary" /> {service.location}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">Created</dt>
                 <dd className="mt-1 inline-flex items-center gap-1.5 font-medium">
-                  <CalendarDays className="size-4 text-primary" /> {formatDate(service.createdAt)}
+                  <LuCalendarDays className="size-4 text-primary" /> {formatDate(service.createdAt)}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">Last Updated</dt>
                 <dd className="mt-1 inline-flex items-center gap-1.5 font-medium">
-                  <CalendarDays className="size-4 text-primary" /> {formatDate(service.updatedAt)}
+                  <LuCalendarDays className="size-4 text-primary" /> {formatDate(service.updatedAt)}
                 </dd>
               </div>
             </dl>
@@ -261,12 +239,12 @@ export default function AdminServiceReviewDetails({ serviceId }) {
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">
-                <ShieldCheck className="size-3" />
+                <LuShieldCheck className="size-3" />
                 {vendor?.isBlocked ? "Blocked Account" : "Active Account"}
               </span>
               {vendor?.subscriptionPlan === "premium" ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#f3dfb8] px-2.5 py-0.5 text-xs font-semibold text-[#412d00]">
-                  <Sparkles className="size-3" /> Premium Vendor
+                  <LuSparkles className="size-3" /> Premium Vendor
                 </span>
               ) : (
                 <span className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
@@ -276,15 +254,15 @@ export default function AdminServiceReviewDetails({ serviceId }) {
             </div>
             <dl className="mt-4 space-y-2.5 border-t pt-4 text-sm">
               <div className="flex items-center gap-2">
-                <Mail className="size-4 shrink-0 text-primary" />
+                <LuMail className="size-4 shrink-0 text-primary" />
                 <span className="break-all">{vendor?.email || "—"}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="size-4 shrink-0 text-primary" />
+                <LuPhone className="size-4 shrink-0 text-primary" />
                 <span>{vendor?.phone || "Phone not provided"}</span>
               </div>
               <div className="flex items-center gap-2">
-                <MapPin className="size-4 shrink-0 text-primary" />
+                <LuMapPin className="size-4 shrink-0 text-primary" />
                 <span>{vendor?.location || "Location not provided"}</span>
               </div>
               <div className="text-xs text-muted-foreground">
@@ -320,27 +298,13 @@ export default function AdminServiceReviewDetails({ serviceId }) {
       <ConfirmDialog
         open={Boolean(actionTarget)}
         onOpenChange={(open) => !open && setActionTarget(null)}
-        title={
-          actionTarget === "approved"
-            ? "Approve Service"
-            : actionTarget === "rejected"
-              ? "Reject Service"
-              : "Delete Service"
-        }
+        title={actionTarget === "approved" ? "Approve Service" : "Reject Service"}
         description={
           actionTarget === "approved"
             ? `Approve "${service.serviceName}" by ${vendorName}? It will become publicly visible if the vendor has marked it active.`
-            : actionTarget === "rejected"
-              ? `Reject "${service.serviceName}"? It will be hidden from the public marketplace and the vendor can resubmit after editing.`
-              : `Permanently delete "${service.serviceName}"? This also removes it from vendor dashboards and cannot be undone.`
+            : `Reject "${service.serviceName}"? It will be hidden from the public marketplace and the vendor can resubmit after editing.`
         }
-        confirmLabel={
-          actionTarget === "approved"
-            ? "Approve Service"
-            : actionTarget === "rejected"
-              ? "Reject Service"
-              : "Delete Service"
-        }
+        confirmLabel={actionTarget === "approved" ? "Approve Service" : "Reject Service"}
         onConfirm={handleConfirm}
         loading={processing}
         destructive={actionTarget !== "approved"}

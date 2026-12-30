@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ImagePlus, Info, Loader2, Trash2, UploadCloud } from "lucide-react";
+import { LuImagePlus, LuInfo, LuLoaderCircle, LuTrash2, LuCloudUpload } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch, uploadImage } from "@/lib/api";
 import { CATEGORIES } from "@/lib/format";
@@ -237,7 +237,7 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
         </div>
       ) : (
         <div className="flex gap-3 rounded-xl border border-[#f0d6b5] bg-[#fff3e6] p-4 text-[#7a4a12]">
-          <Info className="mt-0.5 size-5 shrink-0" />
+          <LuInfo className="mt-0.5 size-5 shrink-0" />
           <div>
             <p className="text-sm font-semibold">Admin Approval Required</p>
             <p className="mt-0.5 text-sm">
@@ -365,9 +365,9 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
               } ${uploading ? "pointer-events-none opacity-70" : ""}`}
             >
               {uploading ? (
-                <Loader2 className="size-7 animate-spin text-primary" />
+                <LuLoaderCircle className="size-7 animate-spin text-primary" />
               ) : (
-                <UploadCloud className="size-7 text-primary" />
+                <LuCloudUpload className="size-7 text-primary" />
               )}
               <p className="mt-2 text-sm font-semibold">
                 {uploading ? "Uploading images..." : "Click to upload or drag & drop"}
@@ -405,7 +405,7 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
                       aria-label={`Remove image ${index + 1}`}
                       className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-md bg-card/95 text-destructive shadow-sm transition-colors hover:bg-destructive hover:text-white"
                     >
-                      <Trash2 className="size-3.5" />
+                      <LuTrash2 className="size-3.5" />
                     </button>
                   </div>
                 ))}
@@ -415,7 +415,7 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
                     onClick={() => fileRef.current?.click()}
                     className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-input text-xs text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                   >
-                    <ImagePlus className="size-5" /> Add More
+                    <LuImagePlus className="size-5" /> Add More
                   </button>
                 )}
               </div>
@@ -451,7 +451,7 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
           <Button type="submit" disabled={submitting || uploading} className="px-5">
             {submitting ? (
               <>
-                <Loader2 className="size-4 animate-spin" /> Saving...
+                <LuLoaderCircle className="size-4 animate-spin" /> Saving...
               </>
             ) : isEdit ? (
               "Save Changes"

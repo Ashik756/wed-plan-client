@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Search, Users } from "lucide-react";
+import { LuChevronLeft, LuChevronRight, LuSearch, LuUsers } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { formatDate, isPremiumUser } from "@/lib/format";
@@ -97,7 +97,7 @@ export default function AdminUsers() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
         <div className="relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <LuSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
@@ -133,7 +133,7 @@ export default function AdminUsers() {
         <ErrorState message={error} onRetry={load} />
       ) : !data?.items?.length ? (
         <EmptyState
-          icon={Users}
+          icon={LuUsers}
           title="No users found"
           description="Try adjusting your search or role filter."
           action={
@@ -255,7 +255,7 @@ export default function AdminUsers() {
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
                 className="inline-flex h-9 items-center gap-1 rounded-lg border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <ChevronLeft className="size-4" /> Previous
+                <LuChevronLeft className="size-4" /> Previous
               </button>
               {Array.from({ length: data.pages }).slice(0, 7).map((_, index) => (
                 <button
@@ -277,7 +277,7 @@ export default function AdminUsers() {
                 onClick={() => setPage((current) => Math.min(data.pages, current + 1))}
                 className="inline-flex h-9 items-center gap-1 rounded-lg border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Next <ChevronRight className="size-4" />
+                Next <LuChevronRight className="size-4" />
               </button>
             </div>
           </div>

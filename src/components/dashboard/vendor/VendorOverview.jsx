@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, CreditCard, Plus, Sparkles } from "lucide-react";
+import { LuCalendarDays, LuCreditCard, LuPlus, LuSparkles } from "react-icons/lu"
 import { apiFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import {
@@ -89,7 +89,7 @@ export default function VendorOverview() {
               View Requests
             </Button>
             <Button nativeButton={false} render={<Link href="/dashboard/vendor/services/new" />}>
-              <Plus className="size-4" /> Add New Service
+              <LuPlus className="size-4" /> Add New Service
             </Button>
           </>
         }
@@ -121,7 +121,7 @@ export default function VendorOverview() {
         <div className="rounded-xl border border-[#d8b97f] bg-card p-5 ring-1 ring-[#e8d3aa]">
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-muted-foreground">Subscription Plan</p>
-            {premium ? <Sparkles className="size-4 text-[#b78c45]" /> : <CreditCard className="size-4 text-muted-foreground" />}
+            {premium ? <LuSparkles className="size-4 text-[#b78c45]" /> : <LuCreditCard className="size-4 text-muted-foreground" />}
           </div>
           <p className="mt-3 font-serif text-3xl font-semibold capitalize leading-none">
             {premium ? "Premium" : "Free"}
@@ -157,12 +157,12 @@ export default function VendorOverview() {
           {recentBookings.length === 0 ? (
             <div className="p-5">
               <EmptyState
-                icon={CalendarDays}
+                icon={LuCalendarDays}
                 title="No booking requests yet"
                 description="Once couples request your approved services, their requests will appear here."
                 action={
                   <Button nativeButton={false} variant="outline" render={<Link href="/dashboard/vendor/services/new" />}>
-                    <Plus className="size-4" /> Add a Service
+                    <LuPlus className="size-4" /> Add a Service
                   </Button>
                 }
               />

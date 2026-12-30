@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Eye, MapPin, Pencil, Plus, Search, Store, Trash2 } from "lucide-react";
+import { LuEye, LuMapPin, LuPencil, LuPlus, LuSearch, LuStore, LuTrash2 } from "react-icons/lu"
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatDate } from "@/lib/format";
@@ -98,7 +98,7 @@ export default function VendorServices() {
         description="Manage your published wedding packages, availability, and admin approval status."
         actions={
           <Button nativeButton={false} render={<Link href="/dashboard/vendor/services/new" />}>
-            <Plus className="size-4" /> Add New Service
+            <LuPlus className="size-4" /> Add New Service
           </Button>
         }
       />
@@ -123,7 +123,7 @@ export default function VendorServices() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
         <div className="relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <LuSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -156,7 +156,7 @@ export default function VendorServices() {
         <ErrorState message={error} onRetry={load} />
       ) : filtered.length === 0 ? (
         <EmptyState
-          icon={Store}
+          icon={LuStore}
           title={items.length === 0 ? "No services yet" : "No matching services"}
           description={
             items.length === 0
@@ -166,7 +166,7 @@ export default function VendorServices() {
           action={
             items.length === 0 ? (
               <Button nativeButton={false} render={<Link href="/dashboard/vendor/services/new" />}>
-                <Plus className="size-4" /> Add New Service
+                <LuPlus className="size-4" /> Add New Service
               </Button>
             ) : (
               <Button
@@ -214,7 +214,7 @@ export default function VendorServices() {
                         <div className="min-w-0">
                           <p className="font-semibold leading-snug">{service.serviceName}</p>
                           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
-                            <MapPin className="size-3" /> {service.location}
+                            <LuMapPin className="size-3" /> {service.location}
                           </p>
                         </div>
                       </div>
@@ -235,21 +235,21 @@ export default function VendorServices() {
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1.5">
                         <Button variant="outline" size="sm" onClick={() => setPeek(service)}>
-                          <Eye className="size-3.5" /> View
+                          <LuEye className="size-3.5" /> View
                         </Button>
                         <Button nativeButton={false}
                           variant="outline"
                           size="sm"
                           render={<Link href={`/dashboard/vendor/services/${service.id}/edit`} />}
                         >
-                          <Pencil className="size-3.5" /> Edit
+                          <LuPencil className="size-3.5" /> Edit
                         </Button>
                         <Button
                           variant="destructive"
                           size="sm"
                           onClick={() => setDeleteTarget(service)}
                         >
-                          <Trash2 className="size-3.5" /> Delete
+                          <LuTrash2 className="size-3.5" /> Delete
                         </Button>
                       </div>
                     </td>
@@ -301,7 +301,7 @@ export default function VendorServices() {
                   Close
                 </Button>
                 <Button nativeButton={false} render={<Link href={`/dashboard/vendor/services/${peek.id}/edit`} />}>
-                  <Pencil className="size-3.5" /> Edit Service
+                  <LuPencil className="size-3.5" /> Edit Service
                 </Button>
               </div>
             </>

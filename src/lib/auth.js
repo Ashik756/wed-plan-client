@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware, getOAuthState } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { client, db } from "@/lib/mongodb";
@@ -39,7 +39,9 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
-          const role = user.role === "vendor" ? "vendor" : "customer";
+          const oauthState = await getOAuthState().catch(() => null);
+          const requestedRole = user.role || oauthState?.role;
+          const role = requestedRole === "vendor" ? "vendor" : "customer";
           return {
             data: {
               ...user,

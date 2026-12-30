@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Sparkles } from "lucide-react";
+import { LuMapPin, LuSparkles } from "react-icons/lu"
 import { formatCurrency } from "@/lib/format";
 import UserAvatar from "./UserAvatar";
 
@@ -25,7 +25,7 @@ export default function ServiceCard({ service }) {
         )}
         {vendor?.isPremium ? (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#f3dfb8] px-2.5 py-1 text-[11px] font-semibold text-[#412d00] shadow-sm">
-            <Sparkles className="size-3" /> Premium Vendor
+            <LuSparkles className="size-3" /> Premium Vendor
           </span>
         ) : null}
       </div>
@@ -41,7 +41,7 @@ export default function ServiceCard({ service }) {
           {service.serviceName}
         </h3>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-          <MapPin className="size-4 shrink-0" />
+          <LuMapPin className="size-4 shrink-0" />
           <span className="line-clamp-1">{service.location}</span>
         </p>
 

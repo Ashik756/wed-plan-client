@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CheckCircle2, Clock, Sparkles } from "lucide-react";
+import { LuArrowRight, LuCalendarDays, LuCircleCheckBig, LuClock, LuSparkles } from "react-icons/lu"
 import { apiFetch, publicFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import {
@@ -86,14 +86,14 @@ export default function CustomerOverview() {
           <>
             {stats.pendingBookings > 0 && (
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ffe9d6] px-3 py-1.5 text-xs font-medium text-[#904d00]">
-                <Clock className="size-3.5" /> {stats.pendingBookings} awaiting vendor reply
+                <LuClock className="size-3.5" /> {stats.pendingBookings} awaiting vendor reply
               </span>
             )}
             <Button nativeButton={false} variant="outline" render={<Link href="/dashboard/customer/bookings" />}>
               View All Bookings
             </Button>
             <Button nativeButton={false} render={<Link href="/services" />}>
-              <Sparkles className="size-4" /> Browse Services
+              <LuSparkles className="size-4" /> Browse Services
             </Button>
           </>
         }
@@ -143,12 +143,12 @@ export default function CustomerOverview() {
           {recentBookings.length === 0 ? (
             <div className="p-5">
               <EmptyState
-                icon={CalendarDays}
+                icon={LuCalendarDays}
                 title="No booking requests yet"
                 description="Browse approved wedding services and send your first request to a vendor."
                 action={
                   <Button nativeButton={false} render={<Link href="/services" />}>
-                    <Sparkles className="size-4" /> Browse Services
+                    <LuSparkles className="size-4" /> Browse Services
                   </Button>
                 }
               />
@@ -205,7 +205,7 @@ export default function CustomerOverview() {
             </ul>
             <div className="border-t px-5 py-3">
               <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                <CheckCircle2 className="size-3.5 text-[#2c6a4a]" />
+                <LuCircleCheckBig className="size-3.5 text-[#2c6a4a]" />
                 Based on your latest booking requests
               </p>
             </div>
@@ -242,7 +242,7 @@ export default function CustomerOverview() {
                           {service.category} · {formatCurrency(service.price)}
                         </p>
                       </div>
-                      <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
+                      <LuArrowRight className="size-4 shrink-0 text-muted-foreground" />
                     </Link>
                   </li>
                 ))}
