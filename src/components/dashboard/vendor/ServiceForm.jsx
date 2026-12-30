@@ -256,7 +256,7 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
               id="service-name"
               value={form.serviceName}
               onChange={(event) => setField("serviceName", event.target.value)}
-              placeholder="e.g. Intimate Elopement 35mm Film Package"
+              placeholder="e.g. Wedding Photography & Cinematography Package"
               className="h-10"
               maxLength={120}
               required
@@ -293,7 +293,7 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
                   step="0.01"
                   value={form.price}
                   onChange={(event) => setField("price", event.target.value)}
-                  placeholder="2800"
+                  placeholder="1200"
                   className="h-10 pl-7"
                   required
                 />
@@ -307,7 +307,7 @@ export default function ServiceForm({ mode = "new", serviceId = null }) {
               id="service-location"
               value={form.location}
               onChange={(event) => setField("location", event.target.value)}
-              placeholder="e.g. Napa Valley, CA"
+              placeholder="e.g. Dhaka, Bangladesh"
               className="h-10"
               maxLength={120}
               required

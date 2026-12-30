@@ -269,7 +269,7 @@ export default function AuthForm({ mode }) {
                     id="name"
                     value={name}
                     onChange={(event) => setName(event.target.value)}
-                    placeholder="Elena Vance"
+                    placeholder="Nusrat Jahan"
                     required
                     minLength={2}
                     autoComplete="name"
@@ -286,7 +286,7 @@ export default function AuthForm({ mode }) {
                     type="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    placeholder="elena@example.com"
+                    placeholder="nusrat@example.com"
                     required
                     autoComplete="email"
                     className="h-10 pl-9"

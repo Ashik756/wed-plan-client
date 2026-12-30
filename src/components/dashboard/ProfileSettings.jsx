@@ -236,7 +236,7 @@ export default function ProfileSettings({ role }) {
                     id="profile-phone"
                     value={form.phone}
                     onChange={(event) => setField("phone", event.target.value)}
-                    placeholder="+1 (415) 555-0134"
+                    placeholder="+880 1712-345678"
                     className="h-10 pl-9"
                   />
                 </div>
@@ -247,7 +247,7 @@ export default function ProfileSettings({ role }) {
                   id="profile-location"
                   value={form.location}
                   onChange={(event) => setField("location", event.target.value)}
-                  placeholder="City, State"
+                  placeholder="e.g. Dhaka, Bangladesh"
                   className="h-10"
                 />
               </div>
@@ -275,7 +275,7 @@ export default function ProfileSettings({ role }) {
                   id="profile-business"
                   value={form.businessName}
                   onChange={(event) => setField("businessName", event.target.value)}
-                  placeholder="e.g. Claire Laurent Studio"
+                  placeholder="e.g. Dhaka Wedding Studio"
                   className="h-10"
                 />
                 <p className="text-xs text-muted-foreground">
@@ -315,7 +315,7 @@ export default function ProfileSettings({ role }) {
                     id="profile-wedding-location"
                     value={form.weddingLocation}
                     onChange={(event) => setField("weddingLocation", event.target.value)}
-                    placeholder="e.g. San Francisco, CA"
+                    placeholder="e.g. Cox's Bazar, Chattogram"
                     className="h-10"
                   />
                 </div>

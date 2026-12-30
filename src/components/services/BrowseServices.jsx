@@ -184,7 +184,7 @@ export default function BrowseServices() {
                 id="service-search"
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
-                placeholder="e.g. Film photography, conservatory..."
+                placeholder="e.g. Wedding photography, convention hall..."
                 className="h-10 pl-9"
               />
             </div>

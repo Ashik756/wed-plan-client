@@ -272,7 +272,7 @@ export default function ServiceDetailsView({ serviceId, currentUser }) {
                         id="eventLocation"
                         value={eventLocation}
                         onChange={(event) => setEventLocation(event.target.value)}
-                        placeholder="Venue name, city, state"
+                        placeholder="e.g. Community Center, Dhanmondi, Dhaka"
                         className="h-10 pl-9"
                         required
                       />

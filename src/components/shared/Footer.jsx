@@ -67,10 +67,10 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="tel:+14158904320"
+                href="tel:+8801712345678"
                 className="inline-flex items-center gap-2 hover:text-primary"
               >
-                <LuPhone className="size-4" /> +1 (415) 890-4320
+                <LuPhone className="size-4" /> +880 1712-345678
               </a>
             </li>
           </ul>
