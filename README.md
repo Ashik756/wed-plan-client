@@ -6,7 +6,7 @@ A full-stack wedding-planning marketplace where couples discover wedding service
 
 - **Live Website:** https://wed-plan-client.vercel.app
 - **Client Repository:** https://github.com/Ashik756/wed-plan-client
-- **Server Repository:** https://github.com/Ashik756/wed-plane-server
+- **Server Repository:** https://github.com/Ashik756/wed-plan-server
 
 > The client expects the Express API from the server repository. Set `NEXT_PUBLIC_SERVER_URL` to the deployed API URL when deploying.
 
@@ -14,7 +14,7 @@ A full-stack wedding-planning marketplace where couples discover wedding service
 
 ### Public
 
-- **Home** — hero with static marketplace stats, featured services, how-it-works, and benefits.
+- **Home** — hero with static marketplace stats, featured services, browse-by-category section with live service counts, how-it-works, and benefits.
 - **Browse Services** — search, category, location, and sort filters synced with the URL, debounced search, price formatting, pagination, skeleton loading, empty and error states. Only approved + active listings appear.
 - **Service Details** *(protected)* — image gallery, pricing, vendor card, and a booking request form for customers (event date, location, message). Unauthenticated visitors are redirected to sign in and returned to the service afterwards.
 - **Legal pages** — Privacy Policy and Terms of Service.
@@ -30,7 +30,7 @@ A full-stack wedding-planning marketplace where couples discover wedding service
 
 - Overview with service slots, listing status, pending/accepted booking stats, plan card, and recent requests.
 - My Services table with status tabs, search, view dialog, availability toggle, edit, and delete.
-- Add/Edit Service form with drag-and-drop multi-image uploader (up to 6 images), cover image selection, reordering, and category/price/location validation. New services start as `pending`; free vendors are limited to 3 active services; editing rejected content resubmits it for approval.
+- Add/Edit Service form with drag-and-drop multi-image uploader (up to 6 images), cover image selection, reordering, and category/price/location validation. New services start as `pending`; free vendors are limited to 3 active services; editing approved or rejected content resubmits it for approval.
 - Booking Requests with accept/reject confirmation dialog and details page.
 - Subscription Plans — Free ($0, max 3 active services) and Premium ($49/month, unlimited services) via Stripe Checkout, plus cancel flow.
 - Profile settings with business name, bio, location, and contact details.
@@ -39,7 +39,7 @@ A full-stack wedding-planning marketplace where couples discover wedding service
 
 - Overview with platform stats, pending approval queue, vendor plan mix, recent transactions, and quick links.
 - Manage Users with role tabs, search, pagination, user details, and block/unblock (admins cannot be blocked).
-- Manage Services moderation with tabs, search, pagination, review screen, and approve/reject.
+- Manage Services moderation with tabs, search, pagination, review screen, approve/reject, and delete with confirmation.
 - Transactions — subscription revenue summary, verified Stripe transaction list, search and status filters.
 - Profile settings.
 

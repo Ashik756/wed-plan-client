@@ -7,6 +7,21 @@ export const CATEGORIES = [
   "Wedding Fashion",
 ];
 
+export const CATEGORY_IMAGES = {
+  "Photography & Videography":
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+  "Wedding Venues":
+    "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
+  "Decoration & Florist":
+    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80",
+  "Catering Services":
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80",
+  "Makeup & Styling":
+    "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80",
+  "Wedding Fashion":
+    "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=80",
+};
+
 export function formatCurrency(amount) {
   const value = Number(amount);
   if (!Number.isFinite(value)) return "$0";

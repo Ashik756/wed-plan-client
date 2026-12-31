@@ -5,6 +5,7 @@ import Link from "next/link";
 import { LuArrowRight, LuCalendarHeart, LuHeart, LuSearch, LuShieldCheck, LuSparkles, LuStar } from "react-icons/lu"
 import { motion, useReducedMotion } from "motion/react";
 import { publicFetch } from "@/lib/api";
+import { CATEGORIES, CATEGORY_IMAGES } from "@/lib/format";
 import ServiceCard from "@/components/shared/ServiceCard";
 
 const steps = [
@@ -59,17 +60,27 @@ const benefits = [
 export default function HomePage() {
   const reduceMotion = useReducedMotion();
   const [featured, setFeatured] = useState([]);
+  const [categoryCounts, setCategoryCounts] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
       try {
-        const featuredData = await publicFetch("/api/services/featured?limit=6");
+        const [featuredData, metaData] = await Promise.all([
+          publicFetch("/api/services/featured?limit=6"),
+          publicFetch("/api/services/meta"),
+        ]);
         if (cancelled) return;
         setFeatured(featuredData.items || []);
+        const counts = {};
+        for (const item of metaData.categories || []) counts[item.name] = item.count;
+        setCategoryCounts(counts);
       } catch {
-        if (!cancelled) setFeatured([]);
+        if (!cancelled) {
+          setFeatured([]);
+          setCategoryCounts({});
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -229,6 +240,64 @@ export default function HomePage() {
               </Link>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="border-b bg-[#f5f0ea] py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 lg:px-6">
+          <motion.div
+            className="flex flex-wrap items-end justify-between gap-4"
+            {...motionProps}
+          >
+            <div>
+              <h2 className="font-serif text-3xl font-semibold sm:text-4xl">Browse by Category</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Explore curated specialists across every discipline of your celebration.
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            >
+              View All Categories <LuArrowRight className="size-4" />
+            </Link>
+          </motion.div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIES.map((category) => (
+              <motion.div key={category} {...motionProps}>
+                <Link
+                  href={`/services?category=${encodeURIComponent(category)}`}
+                  className="group block overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-[0_2px_16px_rgba(41,37,37,0.08)]"
+                >
+                  <div className="aspect-[16/10] overflow-hidden bg-muted">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={CATEGORY_IMAGES[category]}
+                      alt={category}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-4">
+                    <div>
+                      <h3 className="font-serif text-lg font-semibold leading-snug">{category}</h3>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {loading
+                          ? "Loading services..."
+                          : `${categoryCounts[category] || 0} ${
+                              (categoryCounts[category] || 0) === 1 ? "service" : "services"
+                            } available`}
+                      </p>
+                    </div>
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      <LuArrowRight className="size-4" />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 

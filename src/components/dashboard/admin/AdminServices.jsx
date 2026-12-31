@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { LuChevronLeft, LuChevronRight, LuFileText, LuSearch } from "react-icons/lu"
+import { LuChevronLeft, LuChevronRight, LuFileText, LuSearch, LuTrash2 } from "react-icons/lu"
+import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/format";
 import {
@@ -12,6 +13,7 @@ import {
   ErrorState,
   PageHeader,
 } from "@/components/dashboard/Shared";
+import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import StatusBadge from "@/components/shared/StatusBadge";
 import UserAvatar from "@/components/shared/UserAvatar";
 import { Button } from "@/components/ui/button";
@@ -36,6 +38,8 @@ export default function AdminServices() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -66,6 +70,23 @@ export default function AdminServices() {
   useEffect(() => {
     load();
   }, [load]);
+
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const result = await apiFetch(`/api/admin/services/${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      toast.success(result.message || "Service deleted");
+      setDeleteTarget(null);
+      await load();
+    } catch (err) {
+      toast.error(err.message || "Could not delete service");
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const counts = data?.counts || { all: 0, pending: 0, approved: 0, rejected: 0 };
 
@@ -189,13 +210,20 @@ export default function AdminServices() {
                         <StatusBadge status={service.status} />
                       </td>
                       <td className="px-4 py-3">
-                        <div className="flex justify-end">
+                        <div className="flex justify-end gap-2">
                           <Button nativeButton={false}
                             variant={service.status === "pending" ? "default" : "outline"}
                             size="sm"
                             render={<Link href={`/dashboard/admin/services/${service.id}`} />}
                           >
                             {service.status === "pending" ? "Review" : "Details"}
+                          </Button>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => setDeleteTarget(service)}
+                          >
+                            <LuTrash2 className="size-3.5" /> Delete
                           </Button>
                         </div>
                       </td>
@@ -246,6 +274,17 @@ export default function AdminServices() {
           </div>
         </>
       )}
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => !open && setDeleteTarget(null)}
+        title="Delete Service"
+        description={`Permanently delete "${deleteTarget?.serviceName || ""}"? Pending booking requests for this service will be cancelled, and this action cannot be undone.`}
+        confirmLabel="Delete Service"
+        onConfirm={handleDelete}
+        loading={deleting}
+        destructive
+      />
     </div>
   );
 }
