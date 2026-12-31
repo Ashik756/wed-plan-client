@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LuChevronLeft, LuChevronRight, LuRotateCcw, LuSearch, LuSlidersHorizontal } from "react-icons/lu"
@@ -20,30 +20,21 @@ const SORTS = [
 
 const PAGE_SIZE = 6;
 
-function buildQuery({ search, category, location, sort, page }) {
-  const params = new URLSearchParams();
-  if (search) params.set("search", search);
-  if (category) params.set("category", category);
-  if (location) params.set("location", location);
-  if (sort && sort !== "featured") params.set("sort", sort);
-  if (page > 1) params.set("page", String(page));
-  return params.toString();
-}
-
 export default function BrowseServices() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [searchInput, setSearchInput] = useState(() => searchParams.get("search") || "");
-  const [search, setSearch] = useState(() => searchParams.get("search") || "");
-  const [category, setCategory] = useState(() => searchParams.get("category") || "");
-  const [location, setLocation] = useState(() => searchParams.get("location") || "");
-  const [sort, setSort] = useState(() => searchParams.get("sort") || "featured");
-  const [page, setPage] = useState(() => {
-    const value = Number.parseInt(searchParams.get("page") || "1", 10);
-    return Number.isFinite(value) && value > 0 ? value : 1;
-  });
+  // Read every filter from the URL so category links, browser history, and
+  // shareable URLs always drive the page, even while this page stays mounted.
+  const search = searchParams.get("search") || "";
+  const category = searchParams.get("category") || "";
+  const location = searchParams.get("location") || "";
+  const sort = searchParams.get("sort") || "featured";
+  const paramsString = searchParams.toString();
+
+  const [searchInput, setSearchInput] = useState(search);
+  const lastPushedSearchRef = useRef(search);
 
   const [data, setData] = useState({ items: [], total: 0, page: 1, pages: 1 });
   const [meta, setMeta] = useState({ categories: [], locations: [], total: 0 });
@@ -62,38 +53,48 @@ export default function BrowseServices() {
     };
   }, []);
 
-  // Debounce the search input into the applied filter.
+  const updateParams = useCallback(
+    (updates = {}) => {
+      const params = new URLSearchParams(searchParams.toString());
+      for (const [key, value] of Object.entries(updates)) {
+        if (value === "" || value === null || value === undefined) params.delete(key);
+        else params.set(key, String(value));
+      }
+      const query = params.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams]
+  );
+
+  // Keep the input in sync when navigation changes the applied search term,
+  // without clobbering text the user is still typing.
   useEffect(() => {
+    if (search !== lastPushedSearchRef.current) {
+      lastPushedSearchRef.current = search;
+      setSearchInput(search);
+    }
+  }, [search]);
+
+  // Debounce the search input into the URL.
+  useEffect(() => {
+    const trimmed = searchInput.trim();
+    if (trimmed === search) return;
     const timer = setTimeout(() => {
-      setSearch(searchInput.trim());
-      setPage(1);
+      lastPushedSearchRef.current = trimmed;
+      updateParams({ search: trimmed, page: "" });
     }, 350);
     return () => clearTimeout(timer);
-  }, [searchInput]);
-
-  // Keep the URL shareable when filters change.
-  useEffect(() => {
-    const query = buildQuery({ search, category, location, sort, page });
-    const current = searchParams.toString();
-    if (query !== current) {
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, category, location, sort, page]);
+  }, [searchInput, search, updateParams]);
 
   const loadServices = useCallback(async () => {
     await Promise.resolve();
     setLoading(true);
     setError("");
     try {
-      const params = new URLSearchParams({
-        search,
-        category,
-        location,
-        sort,
-        page: String(page),
-        limit: String(PAGE_SIZE),
-      });
+      const params = new URLSearchParams(paramsString);
+      params.set("limit", String(PAGE_SIZE));
+      if (!params.get("sort")) params.set("sort", "featured");
+      if (!params.get("page")) params.set("page", "1");
       const result = await publicFetch(`/api/services?${params.toString()}`);
       setData({
         items: result.items || [],
@@ -107,7 +108,7 @@ export default function BrowseServices() {
     } finally {
       setLoading(false);
     }
-  }, [search, category, location, sort, page]);
+  }, [paramsString]);
 
   useEffect(() => {
     loadServices();
@@ -116,12 +117,9 @@ export default function BrowseServices() {
   const hasFilters = Boolean(search || category || location || sort !== "featured");
 
   const resetFilters = () => {
+    lastPushedSearchRef.current = "";
     setSearchInput("");
-    setSearch("");
-    setCategory("");
-    setLocation("");
-    setSort("featured");
-    setPage(1);
+    router.replace(pathname, { scroll: false });
   };
 
   const categoryOptions = useMemo(() => {
@@ -138,7 +136,7 @@ export default function BrowseServices() {
   }, [data.pages, data.page]);
 
   const goToPage = (nextPage) => {
-    setPage(nextPage);
+    updateParams({ page: nextPage > 1 ? String(nextPage) : "" });
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -197,10 +195,7 @@ export default function BrowseServices() {
             <select
               id="service-category"
               value={category}
-              onChange={(event) => {
-                setCategory(event.target.value);
-                setPage(1);
-              }}
+              onChange={(event) => updateParams({ category: event.target.value, page: "" })}
               className="h-10 w-full rounded-lg border border-input bg-card px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
             >
               <option value="">All Categories</option>
@@ -219,10 +214,7 @@ export default function BrowseServices() {
             <select
               id="service-location"
               value={location}
-              onChange={(event) => {
-                setLocation(event.target.value);
-                setPage(1);
-              }}
+              onChange={(event) => updateParams({ location: event.target.value, page: "" })}
               className="h-10 w-full rounded-lg border border-input bg-card px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
             >
               <option value="">All Locations</option>
@@ -241,10 +233,12 @@ export default function BrowseServices() {
             <select
               id="service-sort"
               value={sort}
-              onChange={(event) => {
-                setSort(event.target.value);
-                setPage(1);
-              }}
+              onChange={(event) =>
+                updateParams({
+                  sort: event.target.value === "featured" ? "" : event.target.value,
+                  page: "",
+                })
+              }
               className="h-10 w-full rounded-lg border border-input bg-card px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
             >
               {SORTS.map((item) => (
