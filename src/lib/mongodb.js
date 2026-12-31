@@ -46,6 +46,8 @@ function createState() {
       throw error;
     });
 
+  state.connecting.catch(() => {});
+
   return state;
 }
 
